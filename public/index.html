@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oxyo Obfuscator</title>
+  <meta name="description" content="Register-based VM obfuscation for Luau scripts — by Oxyo Hub.">
+  <link rel="stylesheet" href="style.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-name">Oxyo</span>
+        <span class="brand-divider">·</span>
+        <span class="brand-sub">Obfuscator</span>
+      </div>
+      <span class="topbar-hint">Ctrl+Enter to run</span>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar">
+        <div class="sidebar-inner">
+          <div class="settings-block">
+            <div class="settings-heading">Obfuscation Options</div>
+
+            <div class="toggle-row">
+              <div class="toggle-info">
+                <span class="toggle-title">Rename Variables</span>
+                <span class="toggle-desc">Scramble all local identifiers</span>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="opt-rename" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="toggle-row">
+              <div class="toggle-info">
+                <span class="toggle-title">Protect Globals</span>
+                <span class="toggle-desc">Skip Roblox API rename</span>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="opt-preserve" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="toggle-row">
+              <div class="toggle-info">
+                <span class="toggle-title">Encrypt Strings</span>
+                <span class="toggle-desc">XOR-encode string literals</span>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="opt-encode" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="toggle-row">
+              <div class="toggle-info">
+                <span class="toggle-title">Scramble Control Flow</span>
+                <span class="toggle-desc">Inject opaque branch conditions</span>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="opt-scramble" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="toggle-row">
+              <div class="toggle-info">
+                <span class="toggle-title">Minify Output</span>
+                <span class="toggle-desc">Strip whitespace and comments</span>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="opt-oneline" />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="settings-block">
+            <div class="settings-heading">Register VM</div>
+
+            <div class="toggle-row vm-main-row">
+              <div class="toggle-info">
+                <span class="toggle-title">Enable VM</span>
+                <span class="toggle-desc">Bytecode virtualization</span>
+              </div>
+              <label class="toggle-switch toggle-lg">
+                <input type="checkbox" id="opt-vm-enabled" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="vm-sub" id="vm-sub-panel">
+              <div class="select-field">
+                <label class="select-label" for="opt-vm-level">Hardening grade</label>
+                <select id="opt-vm-level">
+                  <option value="max" selected>Max — Anti-Dump, S-Box</option>
+                  <option value="normal">Normal — XOR, Shuffle</option>
+                  <option value="debug">Debug — Readable output</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="sidebar-footer">
+            <button id="btn-obfuscate" class="run-btn">
+              <span class="run-btn-text">Run Obfuscator</span>
+              <div class="run-spinner hidden"></div>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <div class="editors">
+        <div class="editor-pane">
+          <div class="editor-header">
+            <span class="editor-title">Input</span>
+            <span class="editor-hint">Your raw Luau source</span>
+          </div>
+          <textarea id="input-editor" spellcheck="false" placeholder="-- Paste your Luau source code here...">-- Oxyo Obfuscator — Example Script
+-- Click "Run Obfuscator" to protect this code.
+
+local message = "Hello, world!"
+print(message)
+
+local function square(n)
+    return n * n
+end
+
+print("Square of 5 is: " .. tostring(square(5)))</textarea>
+        </div>
+
+        <div class="editor-pane pane-output">
+          <div class="editor-header">
+            <span class="editor-title">Output</span>
+            <span class="editor-hint">Protected code</span>
+          </div>
+          <textarea id="output-editor" readonly placeholder="-- Protected output appears here after running..."></textarea>
+          <div class="editor-footer">
+            <button id="btn-copy" class="copy-btn" disabled>Copy to Clipboard</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="console">
+      <div class="console-bar">
+        <span class="status-dot" id="indicator"></span>
+        <span class="console-label">Console</span>
+        <span id="status-title" class="status-text">Ready</span>
+      </div>
+      <div class="console-body" id="terminal-console">
+        <div class="log-line log-system">Oxyo engine initialized. Ready for obfuscation.</div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
